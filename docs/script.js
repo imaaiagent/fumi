@@ -53,3 +53,6 @@ const fumiLangSelect=document.getElementById('language-select');
 if(fumiLangSelect){const saved=localStorage.getItem('fumi-language')||'en';fumiLangSelect.value=saved;setFumiLanguage(saved);fumiLangSelect.addEventListener('change',e=>setFumiLanguage(e.target.value))}
 const fumiTheme=document.getElementById('theme-toggle');
 if(fumiTheme){const saved=localStorage.getItem('fumi-theme')||'color';if(saved==='bw')document.body.classList.add('theme-bw');fumiTheme.textContent=saved==='bw'?'COLOR':'B/W';fumiTheme.addEventListener('click',()=>{const bw=document.body.classList.toggle('theme-bw');localStorage.setItem('fumi-theme',bw?'bw':'color');fumiTheme.textContent=bw?'COLOR':'B/W'})}
+
+const caCopy=document.getElementById('ca-copy');
+if(caCopy){caCopy.addEventListener('click',async()=>{const text=caCopy.dataset.address;try{await navigator.clipboard.writeText(text)}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('ca-address'));const s=window.getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges()}caCopy.textContent='COPIED';caCopy.classList.add('is-copied');setTimeout(()=>{caCopy.textContent='COPY';caCopy.classList.remove('is-copied')},1600)})}
