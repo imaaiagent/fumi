@@ -7,6 +7,18 @@
 <meta name="description" content="FUMI is an open-source physical AI companion built on ESP32-S3 hardware with touch, life systems, voice, and a provider-agnostic AI backend.">
 <link rel="icon" type="image/png" href="assets/fumi-logo.png">
 <link rel="stylesheet" href="styles.css">
+<style>
+/* Contract address */
+.ca-box{display:flex;align-items:center;gap:10px;max-width:510px;margin-top:20px;padding:9px 10px 9px 12px;border:1px dashed #5a5b67;border-radius:4px;background:var(--panel);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.ca-label{font-size:9px;font-weight:700;letter-spacing:.09em;color:var(--pink)}
+.ca-address{flex:1;min-width:0;font-size:11px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ca-copy{flex:none;height:26px;padding:0 10px;border:1px solid #555662;border-radius:3px;background:transparent;color:var(--text);font:700 9px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;cursor:pointer;transition:.2s}
+.ca-copy:hover{border-color:var(--pink);color:var(--pink)}
+.ca-copy.is-copied{background:var(--pink);border-color:var(--pink);color:#17131a}
+body.theme-bw .ca-copy.is-copied{color:#fff}
+.footer-ca code{word-break:break-all;color:var(--blue)}
+@media(max-width:700px){.ca-box{max-width:none}.ca-address{font-size:10px}}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -314,5 +326,9 @@
   </footer>
 </main>
 <script src="script.js"></script>
+<script>
+const caCopy=document.getElementById('ca-copy');
+if(caCopy){caCopy.addEventListener('click',async()=>{const text=caCopy.dataset.address;try{await navigator.clipboard.writeText(text)}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('ca-address'));const s=window.getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges()}caCopy.textContent='COPIED';caCopy.classList.add('is-copied');setTimeout(()=>{caCopy.textContent='COPY';caCopy.classList.remove('is-copied')},1600)})}
+</script>
 </body>
 </html>
